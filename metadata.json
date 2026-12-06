@@ -1,0 +1,6 @@
+{
+  "name": "ምሴተ ዝማሬ — ተክለ ሥላሴ ሰንበት ትምህርት ቤት ሚድያ ክፍል",
+  "description": "ለወልድያ ደብረ ብርሃን ቅድስት ሥላሴ ቤተ ክርስቲያን ተክለ ሥላሴ ሰንበት ትምህርት ቤት የርቀት አባላት የተዘጋጀ ዘመናዊ የመዝሙር ማስጠኛ እና ከዩቲዩብ የአእላፋት ዝማሬ ጋር የተገናኘ ስቱዲዮ።",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

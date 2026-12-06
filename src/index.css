@@ -1,0 +1,161 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg-canvas: #fbf7ee;
+    --bg-surface: #f4ecdc;
+    --bg-elevated: #fffdf8;
+    --text-primary: #1f1414;
+    --text-secondary: #5e4b45;
+    --border-hairline: #dfd2bc;
+    --accent-burgundy: #5b0e1e;
+    --accent-gold: #c49332;
+    --accent-emerald: #124d2e;
+  }
+
+  .dark {
+    --bg-canvas: #14070a;
+    --bg-surface: #1e0b10;
+    --bg-elevated: #270f16;
+    --text-primary: #f6efe2;
+    --text-secondary: #c9b9a6;
+    --border-hairline: #431b24;
+    --accent-burgundy: #d4a843;
+    --accent-gold: #e0b653;
+    --accent-emerald: #2c7a51;
+  }
+
+  html {
+    font-family: 'Noto Sans Ethiopic', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-display-ethiopic {
+  font-family: 'Noto Serif Ethiopic', 'Noto Sans Ethiopic', Georgia, serif;
+}
+
+.font-body-ethiopic {
+  font-family: 'Noto Sans Ethiopic', system-ui, sans-serif;
+}
+
+.font-numeral {
+  font-family: 'Cinzel', 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.font-mono-tabular {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes angelFlyLeft {
+  0% {
+    opacity: 0;
+    transform: translate3d(-160px, -40px, 0) scale(0.75) rotate(-8deg);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(8px, 6px, 0) scale(1.03) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes angelFlyRight {
+  0% {
+    opacity: 0;
+    transform: translate3d(160px, -40px, 0) scale(0.75) rotate(8deg);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(-8px, 6px, 0) scale(1.03) rotate(-2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes angelFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes chariotDescend {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -110px, 0) scale(0.82);
+  }
+  60% {
+    opacity: 1;
+    transform: translate3d(0, 8px, 0) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes wheelSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-angel-left {
+  animation: angelFlyLeft 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards, angelFloat 4.2s ease-in-out 1.4s infinite;
+}
+
+.animate-angel-right {
+  animation: angelFlyRight 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards, angelFloat 4.2s ease-in-out 1.6s infinite;
+}
+
+.animate-chariot-enter {
+  animation: chariotDescend 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+}
+
+.animate-wheel-spin {
+  animation: wheelSpinSlow 18s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-angel-left,
+  .animate-angel-right,
+  .animate-chariot-enter,
+  .animate-wheel-spin {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@media print {
+  header,
+  aside,
+  .no-print {
+    display: none !important;
+  }
+  main {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}

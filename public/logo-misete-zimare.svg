@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bgBurgundy" x1="256" y1="0" x2="256" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4A0918" />
+      <stop offset="55%" stop-color="#360611" />
+      <stop offset="100%" stop-color="#220309" />
+    </linearGradient>
+    <linearGradient id="goldRich" x1="120" y1="40" x2="392" y2="472" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FCE49C" />
+      <stop offset="50%" stop-color="#E1B246" />
+      <stop offset="100%" stop-color="#B88322" />
+    </linearGradient>
+  </defs>
+
+  <!-- Official Rounded-Square Crest matching Page 1 / Page 3 / Page 51 of PDF -->
+  <rect x="12" y="12" width="488" height="488" rx="84" fill="url(#bgBurgundy)" stroke="url(#goldRich)" stroke-width="10" />
+  <rect x="28" y="28" width="456" height="456" rx="70" stroke="#E1B246" stroke-opacity="0.35" stroke-width="2" />
+
+  <!-- Corner Liturgical 4-Point Stars -->
+  <path d="M80 70 L84 82 L96 86 L84 90 L80 102 L76 90 L64 86 L76 82 Z" fill="#F8DC88" opacity="0.85" />
+  <path d="M432 70 L436 82 L448 86 L436 90 L432 102 L428 90 L416 86 L428 82 Z" fill="#F8DC88" opacity="0.85" />
+  <circle cx="114" cy="112" r="2.8" fill="#F8DC88" opacity="0.6" />
+  <circle cx="398" cy="112" r="2.8" fill="#F8DC88" opacity="0.6" />
+
+  <!-- Top Church Cross & Dome with ሥ ላ ሴ Windows -->
+  <path d="M256 36 V72 M242 50 H270" stroke="#FCE49C" stroke-width="7" stroke-linecap="round" />
+  <path d="M256 36 L251 42 M256 36 L261 42 M242 50 L247 45 M270 50 L265 45" stroke="#FCE49C" stroke-width="3" stroke-linecap="round" />
+  <path d="M226 102 C226 82, 239 70, 256 70 C273 70, 286 82, 286 102 Z" fill="url(#goldRich)" />
+  <rect x="192" y="102" width="128" height="58" rx="18" fill="url(#goldRich)" />
+  <path d="M204 160 V126 C204 117, 224 117, 224 126 V160 Z" fill="#360611" />
+  <path d="M245 160 V123 C245 114, 267 114, 267 123 V160 Z" fill="#360611" />
+  <path d="M288 160 V126 C288 117, 308 117, 308 126 V160 Z" fill="#360611" />
+  <text x="214" y="147" text-anchor="middle" fill="#FCE49C" font-size="18" font-weight="700" font-family="Noto Serif Ethiopic, serif">ሥ</text>
+  <text x="256" y="146" text-anchor="middle" fill="#FCE49C" font-size="18" font-weight="700" font-family="Noto Serif Ethiopic, serif">ላ</text>
+  <text x="298" y="147" text-anchor="middle" fill="#FCE49C" font-size="18" font-weight="700" font-family="Noto Serif Ethiopic, serif">ሴ</text>
+
+  <!-- Left Winged Trumpet Angel -->
+  <g fill="url(#goldRich)">
+    <circle cx="98" cy="186" r="14" />
+    <path d="M90 198 C68 178, 44 184, 42 204 C54 206, 66 204, 74 210 C56 218, 48 232, 54 244 C70 240, 82 230, 92 218 Z" />
+    <path d="M92 204 L110 204 L118 286 C104 292, 86 290, 78 284 Z" />
+    <path d="M108 206 L152 176 L156 184 L112 214 Z" />
+  </g>
+
+  <!-- Right Winged Trumpet Angel (mirrored) -->
+  <g fill="url(#goldRich)" transform="translate(512,0) scale(-1,1)">
+    <circle cx="98" cy="186" r="14" />
+    <path d="M90 198 C68 178, 44 184, 42 204 C54 206, 66 204, 74 210 C56 218, 48 232, 54 244 C70 240, 82 230, 92 218 Z" />
+    <path d="M92 204 L110 204 L118 286 C104 292, 86 290, 78 284 Z" />
+    <path d="M108 206 L152 176 L156 184 L112 214 Z" />
+  </g>
+
+  <!-- Central Stacked Title: ምሴተ / ዝማሬ -->
+  <text x="256" y="242" text-anchor="middle" fill="#FCE49C" font-size="68" font-weight="700" font-family="Noto Serif Ethiopic, Noto Sans Ethiopic, serif">ምሴተ</text>
+  <text x="256" y="316" text-anchor="middle" fill="#E8BA4E" font-size="68" font-weight="700" font-family="Noto Serif Ethiopic, Noto Sans Ethiopic, serif">ዝማሬ</text>
+
+  <!-- Symmetrical Olive Garland & Sprout -->
+  <path d="M256 376 C228 386, 174 374, 146 346" stroke="#E1B246" stroke-width="5" stroke-linecap="round" />
+  <path d="M256 376 C284 386, 338 374, 366 346" stroke="#E1B246" stroke-width="5" stroke-linecap="round" />
+  <path d="M256 376 V354 M256 364 C244 358, 240 348, 248 344 C252 346, 255 352, 256 358 C257 352, 260 346, 264 344 C272 348, 268 358, 256 364 Z" stroke="#FCE49C" stroke-width="3" fill="#FCE49C" />
+  <ellipse cx="186" cy="368" rx="9" ry="5" transform="rotate(-24 186 368)" fill="#E1B246" />
+  <ellipse cx="218" cy="376" rx="9" ry="5" transform="rotate(-12 218 376)" fill="#E1B246" />
+  <ellipse cx="326" cy="368" rx="9" ry="5" transform="rotate(24 326 368)" fill="#E1B246" />
+  <ellipse cx="294" cy="376" rx="9" ry="5" transform="rotate(12 294 376)" fill="#E1B246" />
+
+  <!-- Bottom Institutional Line: ተክለ ሥላሴ / ሰንበት ትምህርት ቤት -->
+  <text x="256" y="428" text-anchor="middle" fill="#FCE49C" font-size="34" font-weight="700" font-family="Noto Serif Ethiopic, Noto Sans Ethiopic, serif">ተክለ ሥላሴ</text>
+  <text x="256" y="462" text-anchor="middle" fill="#E1B246" font-size="22" font-weight="600" font-family="Noto Sans Ethiopic, sans-serif">ሰንበት ትምህርት ቤት</text>
+</svg>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="am">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ምሴተ ዝማሬ — ተክለ ሥላሴ ሰንበት ትምህርት ቤት ሚድያ ክፍል</title>
+    <meta name="description" content="ለወልድያ ደብረ ብርሃን ቅድስት ሥላሴ ቤተ ክርስቲያን ተክለ ሥላሴ ሰንበት ትምህርት ቤት የርቀት አባላት የተዘጋጀ ዘመናዊ የመዝሙር ማስጠኛ ስቱዲዮ።" />
+    <meta property="og:title" content="ምሴተ ዝማሬ — ተክለ ሥላሴ ሰንበት ትምህርት ቤት ሚድያ ክፍል" />
+    <meta property="og:description" content="32ቱ የ2019 ዓ.ም ዝማሬ ደብረ ብርሃን መዝሙራት ከዩቲዩብ የአእላፋት ዝማሬ ድምፅ እና ከ50 በላይ ዘመናዊ የማስጠኛ መሳሪያዎች ጋር።" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#450917" />
+    <link rel="icon" type="image/svg+xml" href="/logo-misete-zimare.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Ethiopic:wght@400;500;600;700&family=Noto+Serif+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body style="margin:0;background:#450917;color:#FBF5E8;">
+    <div id="root">
+      <div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;font-family:sans-serif;background:#450917;color:#FBF5E8;">
+        <img src="/logo-misete-zimare.svg" alt="ምሴተ ዝማሬ" style="width:96px;height:96px;margin-bottom:16px;" />
+        <div style="font-size:24px;font-weight:700;color:#F6D57A;margin-bottom:8px;">ምሴተ ዝማሬ — ተክለ ሥላሴ</div>
+        <div id="boot-status" style="font-size:14px;color:#E8D8BC;">መዝሙራቱን በመጫን ላይ ነው...</div>
+      </div>
+    </div>
+    <script>
+      window.__miseteBootError = function (msg) {
+        var el = document.getElementById('boot-status');
+        if (el) {
+          el.innerHTML = 'አፑ ሲከፈት ችግር አጋጥሟል፦ ' + msg + '<br/><br/>እባክዎ Chrome ወይም Android System WebView ያዘምኑ ወይም ገጹን እንደገና ይክፈቱ።';
+        }
+      };
+      window.addEventListener('error', function (ev) {
+        if (!window.__miseteMounted && ev && ev.message) {
+          window.__miseteBootError(ev.message);
+        }
+      });
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
