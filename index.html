@@ -13,28 +13,214 @@
     <link rel="icon" type="image/svg+xml" href="/logo-misete-zimare.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Ethiopic:wght@400;500;600;700&family=Noto+Serif+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Ethiopic:wght@400;500;600;700&family=Noto+Serif+Ethiopic:wght@400;600;700&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Ethiopic:wght@400;500;600;700&family=Noto+Serif+Ethiopic:wght@400;600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+    <style>
+      @keyframes miseteBootSpin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      @keyframes miseteBootPulse {
+        0%, 100% { opacity: 0.72; transform: scale(0.98); }
+        50% { opacity: 1; transform: scale(1.03); }
+      }
+    </style>
+    <script>
+      /* Universal ES5 polyfills for Android 7.0/7.1 WebView (Chrome 52+) and older mobile browsers */
+      (function () {
+        var g = typeof window !== 'undefined' ? window : self;
+        if (!g.globalThis) g.globalThis = g;
+        if (!Object.entries) {
+          Object.entries = function (obj) {
+            var ownProps = Object.keys(obj);
+            var i = ownProps.length;
+            var res = new Array(i);
+            while (i--) res[i] = [ownProps[i], obj[ownProps[i]]];
+            return res;
+          };
+        }
+        if (!Object.values) {
+          Object.values = function (obj) {
+            return Object.keys(obj).map(function (k) { return obj[k]; });
+          };
+        }
+        if (!Object.fromEntries) {
+          Object.fromEntries = function (entries) {
+            var obj = {};
+            if (!entries) return obj;
+            for (var i = 0; i < entries.length; i++) {
+              var pair = entries[i];
+              if (pair && pair.length >= 2) obj[pair[0]] = pair[1];
+            }
+            return obj;
+          };
+        }
+        if (!String.prototype.padStart) {
+          String.prototype.padStart = function (len, pad) {
+            len = len >> 0;
+            pad = String(typeof pad !== 'undefined' ? pad : ' ');
+            if (this.length >= len || pad.length === 0) return String(this);
+            var fill = '';
+            var needed = len - this.length;
+            while (fill.length < needed) fill += pad;
+            return fill.slice(0, needed) + String(this);
+          };
+        }
+        if (!String.prototype.padEnd) {
+          String.prototype.padEnd = function (len, pad) {
+            len = len >> 0;
+            pad = String(typeof pad !== 'undefined' ? pad : ' ');
+            if (this.length >= len || pad.length === 0) return String(this);
+            var fill = '';
+            var needed = len - this.length;
+            while (fill.length < needed) fill += pad;
+            return String(this) + fill.slice(0, needed);
+          };
+        }
+        if (!String.prototype.replaceAll) {
+          String.prototype.replaceAll = function (search, replacement) {
+            var str = String(this);
+            if (search instanceof RegExp) {
+              if (!search.global) throw new TypeError('replaceAll requires global RegExp');
+              return str.replace(search, replacement);
+            }
+            return str.split(String(search)).join(String(replacement));
+          };
+        }
+        if (!Array.prototype.flat) {
+          Array.prototype.flat = function (depth) {
+            var d = depth === undefined ? 1 : Number(depth);
+            var flatten = function (arr, lvl) {
+              var out = [];
+              for (var i = 0; i < arr.length; i++) {
+                if (Array.isArray(arr[i]) && lvl > 0) {
+                  out = out.concat(flatten(arr[i], lvl - 1));
+                } else if (i in arr) {
+                  out.push(arr[i]);
+                }
+              }
+              return out;
+            };
+            return flatten(this, d);
+          };
+        }
+        if (!Array.prototype.flatMap) {
+          Array.prototype.flatMap = function (cb, thisArg) {
+            return this.map(cb, thisArg).flat(1);
+          };
+        }
+        if (typeof Promise !== 'undefined' && !Promise.prototype.finally) {
+          Promise.prototype.finally = function (cb) {
+            var P = this.constructor;
+            return this.then(
+              function (val) { return P.resolve(cb()).then(function () { return val; }); },
+              function (err) { return P.resolve(cb()).then(function () { throw err; }); }
+            );
+          };
+        }
+        if (typeof g.queueMicrotask !== 'function') {
+          g.queueMicrotask = function (cb) {
+            Promise.resolve().then(cb).catch(function (err) {
+              setTimeout(function () { throw err; }, 0);
+            });
+          };
+        }
+        if (typeof g.AbortController === 'undefined') {
+          g.AbortController = function () {
+            var listeners = [];
+            this.signal = {
+              aborted: false,
+              addEventListener: function (_t, fn) { if (typeof fn === 'function') listeners.push(fn); },
+              removeEventListener: function (_t, fn) {
+                listeners = listeners.filter(function (f) { return f !== fn; });
+              },
+            };
+            this.abort = function () {
+              this.signal.aborted = true;
+              for (var i = 0; i < listeners.length; i++) {
+                try { listeners[i](); } catch (_e) {}
+              }
+            };
+          };
+        }
+        if (typeof g.ResizeObserver === 'undefined') {
+          g.ResizeObserver = function () {
+            this.observe = function () {};
+            this.unobserve = function () {};
+            this.disconnect = function () {};
+          };
+        }
+        if (typeof g.IntersectionObserver === 'undefined') {
+          g.IntersectionObserver = function () {
+            this.observe = function () {};
+            this.unobserve = function () {};
+            this.disconnect = function () {};
+          };
+        }
+      })();
+    </script>
   </head>
   <body style="margin:0;background:#450917;color:#FBF5E8;">
     <div id="root">
-      <div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;font-family:sans-serif;background:#450917;color:#FBF5E8;">
-        <img src="/logo-misete-zimare.svg" alt="ምሴተ ዝማሬ" style="width:96px;height:96px;margin-bottom:16px;" />
-        <div style="font-size:24px;font-weight:700;color:#F6D57A;margin-bottom:8px;">ምሴተ ዝማሬ — ተክለ ሥላሴ</div>
-        <div id="boot-status" style="font-size:14px;color:#E8D8BC;">መዝሙራቱን በመጫን ላይ ነው...</div>
+      <div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;font-family:sans-serif;background:linear-gradient(180deg,#450917 0%,#2F0610 55%,#1D0309 100%);color:#FBF5E8;">
+        <div style="position:relative;width:116px;height:116px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;">
+          <div style="position:absolute;top:0;right:0;bottom:0;left:0;border-radius:9999px;border:2px solid rgba(212,168,67,0.22);border-top-color:#E7BC52;animation:miseteBootSpin 1.4s linear infinite;"></div>
+          <img src="/logo-misete-zimare.svg" alt="ምሴተ ዝማሬ" style="width:88px;height:88px;border-radius:18px;animation:miseteBootPulse 2.4s ease-in-out infinite;" />
+        </div>
+        <div style="font-size:22px;font-weight:700;color:#F6D57A;margin-bottom:8px;">ምሴተ ዝማሬ — ተክለ ሥላሴ</div>
+        <div id="boot-status" style="font-size:14px;line-height:1.6;color:#E8D8BC;max-width:400px;">መዝሙራቱን በመጫን ላይ ነው...</div>
+        <button id="boot-retry" type="button" onclick="window.location.reload()" style="display:none;margin-top:16px;padding:10px 20px;border-radius:8px;background:#D4A843;color:#24040C;font-weight:700;border:none;cursor:pointer;font-size:14px;">እንደገና ክፈት</button>
       </div>
     </div>
     <script>
-      window.__miseteBootError = function (msg) {
-        var el = document.getElementById('boot-status');
-        if (el) {
-          el.innerHTML = 'አፑ ሲከፈት ችግር አጋጥሟል፦ ' + msg + '<br/><br/>እባክዎ Chrome ወይም Android System WebView ያዘምኑ ወይም ገጹን እንደገና ይክፈቱ።';
-        }
-      };
-      window.addEventListener('error', function (ev) {
-        if (!window.__miseteMounted && ev && ev.message) {
-          window.__miseteBootError(ev.message);
-        }
-      });
+      (function () {
+        window.__miseteBootError = function (msg) {
+          var el = document.getElementById('boot-status');
+          var btn = document.getElementById('boot-retry');
+          if (el) {
+            el.innerHTML = 'አፑ ሲከፈት ችግር አጋጥሟል፦ ' + String(msg || 'ያልታወቀ ስህተት') + '<br/><br/>እባክዎ ኢንተርኔትዎን ወይም WebView ቅንብሩን አረጋግጠው እንደገና ይሞክሩ።';
+          }
+          if (btn) btn.style.display = 'inline-block';
+        };
+
+        window.addEventListener('error', function (ev) {
+          if (window.__miseteMounted) return;
+          var msg = '';
+          if (ev && ev.message) {
+            msg = ev.message;
+          } else if (ev && ev.target && (ev.target.src || ev.target.href)) {
+            msg = 'ፋይል መጫን አልተቻለም (' + (ev.target.src || ev.target.href) + ')';
+          }
+          if (msg) window.__miseteBootError(msg);
+        }, true);
+
+        window.addEventListener('unhandledrejection', function (ev) {
+          if (window.__miseteMounted) return;
+          var reason = ev && ev.reason ? (ev.reason.message || String(ev.reason)) : 'Promise error';
+          window.__miseteBootError(reason);
+        });
+
+        setTimeout(function () {
+          if (!window.__miseteMounted) {
+            var el = document.getElementById('boot-status');
+            var btn = document.getElementById('boot-retry');
+            if (el) {
+              el.innerHTML = 'አፑ ከተጠበቀው በላይ ዘግይቷል። እባክዎ ኢንተርኔትዎን ያረጋግጡ ወይም «እንደገና ክፈት» የሚለውን ይጫኑ።';
+            }
+            if (btn) btn.style.display = 'inline-block';
+          }
+        }, 12000);
+      })();
     </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
